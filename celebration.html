@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>শুভ নববর্ষ ২০২৭</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  color: white;
+  background: radial-gradient(ellipse at bottom, #244c83, #020817 75%);
+}
+
+.card {
+  width: 100%;
+  max-width: 430px;
+  padding: 32px 22px;
+  border-radius: 22px;
+  background: rgba(16, 29, 59, 0.92);
+  border: 1px solid rgba(255,255,255,0.2);
+  box-shadow: 0 0 30px rgba(65,130,255,0.2);
+  animation: appear 1s ease;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+h1 {
+  color: #ffd978;
+  font-size: clamp(25px, 7vw, 34px);
+  margin: 5px 0 12px;
+}
+
+.year {
+  font-size: 48px;
+  font-weight: bold;
+  color: white;
+  text-shadow: 0 0 18px #79baff;
+  margin: 8px 0 18px;
+}
+
+.divider {
+  height: 1px;
+  background: rgba(180,210,255,0.35);
+  margin: 18px 0;
+}
+
+h2 {
+  color: #bbd9ff;
+  font-size: 21px;
+  margin-bottom: 18px;
+}
+
+.poem {
+  line-height: 2.1;
+  font-size: 18px;
+  color: #ffffff;
+}
+
+.footer-text {
+  color: #ffd978;
+  font-size: 15px;
+  margin-top: 20px;
+}
+
+button {
+  width: 100%;
+  margin-top: 25px;
+  padding: 15px 18px;
+  border: none;
+  border-radius: 30px;
+  background: #263d68;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+button:active {
+  transform: scale(0.97);
+  background: #36558c;
+}
+</style>
+</head>
+
+<body>
+
+<main class="card">
+  <h1>🎆 শুভ নববর্ষ 🎆</h1>
+
+  <div class="year">২০২৭</div>
+
+  <div class="divider"></div>
+
+  <h2>নতুন স্বপ্নের শুরু</h2>
+
+  <div class="poem">
+    নতুন আলোয় স্বপ্ন জাগে,<br>
+    নতুন পথে মন যে লাগে।<br>
+    সুখের ছোঁয়ায় বছর কাটুক,<br>
+    হাসি আনন্দ জীবন মাতুক।
+  </div>
+
+  <div class="footer-text">
+    ✨ অনেক আনন্দে কাটুক ২০২৭ ✨
+  </div>
+
+  <button onclick="goLetter()">
+    💌 পরের পেজে চলো →
+  </button>
+</main>
+
+<script>
+function goLetter() {
+  location.href = "letter.html";
+}
+</script>
+
+</body>
+</html>

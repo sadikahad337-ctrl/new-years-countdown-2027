@@ -1,0 +1,316 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>শুভ নববর্ষ ২০২৭</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: sans-serif;
+  color: white;
+  background: radial-gradient(ellipse at bottom, #172b55, #030817 80%);
+  overflow-x: hidden;
+}
+
+#fireworks {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  width: 90%;
+  max-width: 650px;
+  margin: 55px auto;
+  padding: 28px 22px;
+  text-align: center;
+  background: rgba(12, 25, 55, 0.78);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 22px;
+  box-shadow: 0 0 30px rgba(65,130,255,0.2);
+}
+
+h1 {
+  color: #ffd76a;
+  font-size: 30px;
+  text-shadow: 0 0 15px #ffae42;
+}
+
+.start-gate {
+  padding: 24px 14px;
+  margin: 35px auto;
+  border-radius: 18px;
+  background: rgba(225, 238, 255, 0.12);
+  border: 1px solid rgba(220, 235, 255, 0.35);
+}
+.start-gate button {
+  background: linear-gradient(90deg, #d8ecff, #eadfff);
+  color: #263653;
+  box-shadow: 0 4px 18px rgba(180, 210, 255, 0.2);
+}
+.start-gate p {
+  color: #dce8ff;
+  line-height: 1.8;
+}
+.letter {
+  text-align: left;
+  line-height: 2;
+  font-size: 17px;
+  margin-top: 25px;
+  white-space: pre-line;
+}
+
+button {
+  margin-top: 25px;
+  padding: 13px 24px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(90deg, #ffb52e, #ff6b6b);
+  color: #161626;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.music-button {
+  background: linear-gradient(90deg, #b8d8ff, #d8c5ff);
+  color: #17213b;
+  margin-right: 6px;
+}
+
+footer {
+  margin-top: 25px;
+  color: #c6d5ff;
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="container">
+<div class="start-gate" id="startGate">
+  <h1>🎵 নতুন বছরের সুর</h1>
+  <p>চিঠিটি পড়ার আগে সুন্দর সুরটি শুনে নাও।</p>
+  <button id="startButton" onclick="startLetter()">🎵 নতুন বছরের সুর শুনুন — গান চালু করুন</button>
+</div>
+<div id="letterContent" style="display:none;">
+  <h1>🎆 শুভ নববর্ষ ২০২৭ 🎆</h1>
+
+  <div class="letter">প্রিয় মানুষ,
+
+নতুন বছরের নতুন সকাল তোমার জীবনে নিয়ে আসুক একরাশ আনন্দ, শান্তি ও ভালোবাসা।
+
+তোমার প্রতিটি দিন সুন্দর হোক, প্রতিটি স্বপ্নের পূরণের পথে এগিয়ে যাক। পুরোনো দুঃখ ভুলে নতুন আশা নিয়ে শুরু হোক জীবনের নতুন অধ্যায়।
+
+তুমি ও তোমার পরিবারের সবাই সুস্থ থেকো, ভালো থেকো। মুখে হাসি থাকুক, মনে থাকুক আনন্দ।
+
+নতুন বছর তোমার জীবনে বয়ে আনুক অফুরন্ত সুখ ও সাফল্য।
+
+অনেক অনেক শুভেচ্ছা ও ভালোবাসা।</div>
+  <button onclick="shareLetter()">💌 শুভেচ্ছা শেয়ার করুন</button>
+
+  <footer>✨ Happy New Year 2027 ✨</footer>
+</div>
+</div>
+
+<script>
+function shareLetter() {
+  const message = `প্রিয় মানুষ,
+
+নতুন বছরের নতুন সকাল তোমার জীবনে নিয়ে আসুক একরাশ আনন্দ, শান্তি ও ভালোবাসা।
+
+তোমার প্রতিটি দিন সুন্দর হোক, প্রতিটি স্বপ্নের পূরণের পথে এগিয়ে যাক। পুরোনো দুঃখ ভুলে নতুন আশা নিয়ে শুরু হোক জীবনের নতুন অধ্যায়।
+
+তুমি ও তোমার পরিবারের সবাই সুস্থ থেকো, ভালো থেকো। মুখে হাসি থাকুক, মনে থাকুক আনন্দ।
+
+নতুন বছর তোমার জীবনে বয়ে আনুক অফুরন্ত সুখ ও সাফল্য।
+
+অনেক অনেক শুভেচ্ছা ও ভালোবাসা।`;
+
+  if (navigator.share) {
+    navigator.share({
+      title: "শুভ নববর্ষ ২০২৭",
+      text: message
+    }).catch(() => {});
+  } else if (navigator.clipboard) {
+    navigator.clipboard.writeText(message)
+      .then(() => alert("শুভেচ্ছাবার্তা কপি হয়েছে!"))
+      .catch(() => alert(message));
+  } else {
+    alert(message);
+  }
+}
+
+
+// শান্ত, ধীরগতির নিজস্ব instrumental music
+let musicAudio = null;
+let musicTimer = null;
+let musicMaster = null;
+let musicIndex = 0;
+
+let letterPageEnabled = false;
+let letterPageVolume = 0.5;
+
+function loadLetterSoundSettings() {
+  try {
+    const settings = JSON.parse(
+      localStorage.getItem("newYearSoundSettings") || "{}"
+    );
+
+    letterPageEnabled = !!settings.letter?.enabled;
+    letterPageVolume = Math.max(
+      0,
+      Math.min(1, Number(settings.letter?.volume ?? 0.5))
+    );
+  } catch (e) {
+    letterPageEnabled = false;
+    letterPageVolume = 0.5;
+  }
+}
+
+loadLetterSoundSettings();
+
+async function startLetter() {
+  const startButton = document.getElementById("startButton");
+
+  startButton.disabled = true;
+  startButton.textContent = "🎵 সুর চালু হচ্ছে...";
+
+  try {
+    const AudioEngine = window.AudioContext || window.webkitAudioContext;
+    if (!AudioEngine) throw new Error("AudioContext not supported");
+
+    musicAudio = new AudioEngine();
+    await musicAudio.resume();
+
+    if (musicAudio.state !== "running") {
+      throw new Error("AudioContext is not running");
+    }
+
+    musicMaster = musicAudio.createGain();
+    musicMaster.gain.value = letterPageEnabled ? letterPageVolume : 0.5;
+    musicMaster.connect(musicAudio.destination);
+
+    const notes = [261.63, 329.63, 392.00, 493.88,
+                   392.00, 329.63, 293.66, 349.23];
+
+    function playNextNote() {
+      if (!musicAudio || musicAudio.state !== "running") return;
+
+      const now = musicAudio.currentTime;
+      const osc = musicAudio.createOscillator();
+      const gain = musicAudio.createGain();
+
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(notes[musicIndex], now);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.25, now + 0.45);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 2.8);
+
+      osc.connect(gain);
+      gain.connect(musicMaster);
+      osc.start(now);
+      osc.stop(now + 2.85);
+
+      musicIndex = (musicIndex + 1) % notes.length;
+    }
+
+    playNextNote();
+    musicTimer = setInterval(playNextNote, 1100);
+
+    document.getElementById("startGate").style.display = "none";
+    document.getElementById("letterContent").style.display = "block";
+
+  } catch (e) {
+    console.log("Music could not start:", e);
+
+    if (musicAudio && musicAudio.state !== "closed") {
+      try { await musicAudio.close(); } catch (err) {}
+    }
+
+    musicAudio = null;
+    musicMaster = null;
+    startButton.disabled = false;
+    startButton.textContent = "🎵 আবার চেষ্টা করুন";
+    alert("গান চালু করা যায়নি। আবার চেষ্টা করো।");
+  }
+}
+
+// হালকা আতশবাজির অ্যানিমেশন
+
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+let particles = [];
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
+
+function createFirework() {
+  const x = Math.random() * canvas.width;
+  const y = Math.random() * canvas.height * 0.55;
+  const colors = ["#ffd166", "#ff6b9d", "#7bdff2", "#b8f2a1"];
+
+  for (let i = 0; i < 28; i++) {
+    const angle = Math.PI * 2 * i / 28;
+    const speed = 1 + Math.random() * 2;
+
+    particles.push({
+      x, y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      life: 45,
+      color: colors[Math.floor(Math.random() * colors.length)]
+    });
+  }
+}
+
+function animate() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  particles.forEach(p => {
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += 0.025;
+    p.life--;
+
+    ctx.globalAlpha = Math.max(0, p.life / 45);
+    ctx.fillStyle = p.color;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  ctx.globalAlpha = 1;
+  particles = particles.filter(p => p.life > 0);
+
+  requestAnimationFrame(animate);
+}
+
+setInterval(createFirework, 1300);
+animate();
+</script>
+
+</body>
+</html>
+
